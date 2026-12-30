@@ -1,0 +1,9 @@
+[submodule "simulation/robot-description"]
+	path = simulation/robot-description
+	url = https://github.com/limxdynamics/robot-description.git
+[submodule "simulation/limxsdk-lowlevel"]
+	path = simulation/limxsdk-lowlevel
+	url = https://github.com/limxdynamics/limxsdk-lowlevel.git
+[submodule "deployment/limxsdk-lowlevel"]
+	path = deployment/limxsdk-lowlevel
+	url = https://github.com/limxdynamics/limxsdk-lowlevel.git

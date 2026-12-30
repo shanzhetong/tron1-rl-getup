@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.1",
+  "project": "tron1-rl-getup",
+  "robot": {
+    "model": "WF_TRON1A",
+    "dof": 8,
+    "joint_order": [
+      "abad_L_Joint",
+      "hip_L_Joint",
+      "knee_L_Joint",
+      "wheel_L_Joint",
+      "abad_R_Joint",
+      "hip_R_Joint",
+      "knee_R_Joint",
+      "wheel_R_Joint"
+    ],
+    "default_joint_angles_rad": {
+      "abad_L_Joint": 0.0,
+      "hip_L_Joint": -0.35,
+      "knee_L_Joint": 0.75,
+      "wheel_L_Joint": 0.0,
+      "abad_R_Joint": 0.0,
+      "hip_R_Joint": 0.35,
+      "knee_R_Joint": -0.75,
+      "wheel_R_Joint": 0.0
+    }
+  },
+  "control_contract": {
+    "low_level_frequency_hz": 200,
+    "nominal_policy_frequency_hz": 50,
+    "decimation": 4,
+    "leg_control_mode": "position_pd",
+    "wheel_control_mode": "velocity",
+    "leg_kp": 42.0,
+    "leg_kd": 2.5,
+    "wheel_kd": 0.8,
+    "leg_torque_limit_nm": 80.0,
+    "wheel_torque_limit_nm": 40.0,
+    "action_scales": [0.35, 0.5, 0.5, 0.5, 0.35, 0.5, 0.5, 0.5],
+    "clip_observations": 100.0,
+    "clip_actions": 50.0,
+    "warmup_policy_steps": 31,
+    "obs_history_length": 5,
+    "duplicate_history_samples": true,
+    "history_slot_pattern": ["o_{t-2}", "o_{t-2}", "o_{t-1}", "o_{t-1}", "o_t"],
+    "sim_policy_state_decimation": 20,
+    "sensor_timeout_sec": 0.25,
+    "require_restart_after_sensor_timeout": true
+  },
+  "networks": {
+    "activation": "elu",
+    "actor": {
+      "input_name": "observation",
+      "input_shape": [1, 46],
+      "input_layout": ["latent_zt (12)", "proprioceptive_obs (34)"],
+      "hidden_dims": [512, 256, 128],
+      "output_name": "action",
+      "output_shape": [1, 8]
+    },
+    "critic": {
+      "input_shape": [1, 234],
+      "input_layout": ["latent (12)", "privileged_obs (222 = 34 + 187 height + 1 base_height)"],
+      "hidden_dims": [512, 256, 128],
+      "output_shape": [1, 1]
+    },
+    "student_encoder": {
+      "input_name": "student_encoder_input",
+      "input_shape": [1, 170],
+      "input_layout": ["5-slot proprioceptive history [o_{t-2}, o_{t-2}, o_{t-1}, o_{t-1}, o_t] (5 x 34)"],
+      "hidden_dims": [256, 128],
+      "output_name": "zt",
+      "output_shape": [1, 12]
+    },
+    "teacher_encoder": {
+      "input_shape": [1, 20],
+      "input_layout": [
+        "left_wheel_contact_force (3)",
+        "right_wheel_contact_force (3)",
+        "scaled_base_height (1)",
+        "root_state (13)"
+      ],
+      "hidden_dims": [256, 128],
+      "output_shape": [1, 12]
+    }
+  },
+  "artifacts": {
+    "checkpoints/policy.pt": {
+      "format": "pytorch_checkpoint",
+      "role": "actor_critic_policy",
+      "bytes": 6031211,
+      "sha256": "d7ec7bacf46a76590e26b2b8bb3d4ecef65497f9414c6a4743f17b720cb22192"
+    },
+    "checkpoints/student_encoder.pt": {
+      "format": "pytorch_checkpoint",
+      "role": "student_history_encoder",
+      "bytes": 945835,
+      "sha256": "e9db54c72e57ea4d539845358c230b952fc4cc5bc0796cf6f0cc2231b7e05d49"
+    },
+    "checkpoints/teacher_encoder.pt": {
+      "format": "pytorch_checkpoint",
+      "role": "teacher_privileged_encoder",
+      "bytes": 161647,
+      "sha256": "dd999de2d9bbb18124fb707a0eda11b7889f6c89a1acebeb87bef9d74c3a4d11"
+    },
+    "onnx/policy.onnx": {
+      "format": "onnx",
+      "opset": 11,
+      "role": "deployable_actor_policy",
+      "bytes": 758219,
+      "sha256": "9e38e1e930195a4be26e3ef047418070e4b7430eccb2bf0f016ae7b40db25dd4"
+    },
+    "onnx/encoder.onnx": {
+      "format": "onnx",
+      "opset": 11,
+      "role": "deployable_student_encoder",
+      "bytes": 314106,
+      "sha256": "490bb0eefd4b4f097ce30351197a3fcf832081432a137315e148ca4bfe346ea9"
+    }
+  }
+}

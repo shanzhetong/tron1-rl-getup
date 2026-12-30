@@ -1,0 +1,37 @@
+# Training logs and local symlinks
+/logs/
+/training/logs
+*.log
+MUJOCO_LOG.TXT
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.eggs/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Editor, IDE, and local agent metadata
+.vscode/
+.idea/
+.claude/
+.codex/
+.agents/
+.DS_Store
+
+# Large intermediate data / ROS bags
+*.bag
+*.db3
+*.mcap
+*.h5
+*.hdf5
+*.zarr/
+*.ckpt
+*.pkl
+*.npz
+*.npy
+data/
+datasets/

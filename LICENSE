@@ -1,0 +1,91 @@
+# Licensing and Attribution
+
+This repository uses a component-level dual open-source license layout matching
+its upstream components:
+
+| Directory / Component | License | Upstream Origin / Copyright |
+| --- | --- | --- |
+| `training/`, `export/`, `docs/` | BSD-3-Clause | Derived from ETH Zurich (`legged_gym` / `rsl_rl`), NVIDIA Corporation, upstream `BipedalWheeled` fall-recovery baseline (`getup_gym`), and `tron1-rl-getup` Contributors |
+| `simulation/` | Apache-2.0 | Adapted from LimX Dynamics `pointfoot-mujoco-sim` (commit `305c24e`); full Apache-2.0 text in `simulation/LICENSE` |
+| `deployment/` | Apache-2.0 | Adapted from LimX Dynamics `rl-deploy-with-python` (commit `08b1f11`); full Apache-2.0 text in `deployment/LICENSE` |
+| `simulation/robot-description` (submodule) | Upstream License | `https://github.com/limxdynamics/robot-description` |
+| `simulation/limxsdk-lowlevel` (submodule) | Upstream License | `https://github.com/limxdynamics/limxsdk-lowlevel` |
+| `deployment/limxsdk-lowlevel` (submodule) | Upstream License | `https://github.com/limxdynamics/limxsdk-lowlevel` |
+
+## Pretrained Model Weights License
+
+The five pre-trained neural-network weight files bundled in this repository —
+`models/checkpoints/policy.pt`, `models/checkpoints/student_encoder.pt`,
+`models/checkpoints/teacher_encoder.pt`, `models/onnx/policy.onnx`, and
+`models/onnx/encoder.onnx` (together with the synchronized ONNX copies at
+`deployment/controllers/model/WF_TRON1A/policy/getup_gym/{policy,encoder}.onnx`) —
+were trained from scratch and exported independently by the repository author
+(`shanzhetong`) using this project's `WF_TRON1A` training environment. They
+contain only numerical neural-network parameters and no third-party proprietary
+weights. Copyright (c) 2026 `shanzhetong`; licensed for public use,
+modification, and redistribution under the **BSD-3-Clause License** below.
+(The six additional `.onnx` files under `deployment/controllers/model/WF_TRON1A/policy/`
+outside `policy/getup_gym/` are verbatim upstream LimX Dynamics locomotion reference
+weights retained under Apache-2.0; see `deployment/README.md`.)
+
+## External Dependencies and Asset Provenance
+
+- **NVIDIA Isaac Gym**: Training in `training/` depends on NVIDIA Isaac Gym Preview 4,
+  which is not bundled in this repository and must be obtained and installed
+  separately by the user under NVIDIA's official license terms.
+- **Robot Description Assets (`WF_TRON1A`)**: The URDF and mesh files under
+  `training/getup_gym/robots/WF_TRON1A/` originate from LimX Dynamics' public
+  TRON1 robot description assets.
+- **Documentation Figures (`docs/figures/`)**: All five PNG figures are
+  self-generated simulator screenshots produced directly from this repository's
+  Isaac Gym and MuJoCo environments.
+
+---
+
+## BSD 3-Clause License (`training/`, `export/`, `docs/`, and repository glue)
+
+SPDX-License-Identifier: BSD-3-Clause
+
+Copyright (c) 2021, ETH Zurich, Nikita Rudin
+Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2025, Haidong Hou (upstream getup_gym baseline)
+Copyright (c) 2026, tron1-rl-getup Contributors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+---
+
+## Apache License 2.0 (`simulation/` and `deployment/`)
+
+SPDX-License-Identifier: Apache-2.0
+
+Copyright (c) 2024, LimX Dynamics Technology Co., Ltd. All rights reserved.
+Copyright (c) 2026, tron1-rl-getup Contributors.
+
+The files under `simulation/` and `deployment/` are licensed under the Apache
+License, Version 2.0. The complete Apache License 2.0 text is retained verbatim
+in `simulation/LICENSE` and `deployment/LICENSE`, and modified source files
+carry Section 4(b) modification notices in their file headers.
